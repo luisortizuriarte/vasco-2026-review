@@ -156,9 +156,24 @@
       detail: (r) =>
         `Total warming since 1951: +${r.stats.tavg_ytd.trendTotal.toFixed(1)}°F • Overnight lows: +${r.stats.tmin_ytd.trendDec.toFixed(2)}°F/dec`,
     },
+    hot85_val: {
+      label: "Days ≥ 85°F (2026)",
+      sub: "Annual days with high ≥ 85°F",
+      ramp: "warmSeq",
+      domain: [25, 115],
+      ticks: ["25 d", "70 d", "115 d"],
+      textColor: "#922B21",
+      panelSeries: "hot85",
+      impactCat: "temp",
+      getValue: (r) => r.stats.hot85.val26,
+      format: (v) => `${v.toFixed(1)} days`,
+      shortFormat: (v) => `${v.toFixed(0)} d`,
+      detail: (r) =>
+        `Normal: ${r.stats.hot85.norm.toFixed(1)} d (+${r.stats.hot85.anom.toFixed(1)} d) • Trend: +${r.stats.hot85.trendDec.toFixed(2)}/dec`,
+    },
     hot90_val: {
-      label: "Hot Days ≥ 90°F (2026)",
-      sub: "Grid-first annual days with Tmax ≥ 90°F",
+      label: "Days ≥ 90°F (2026)",
+      sub: "Annual days with high ≥ 90°F",
       ramp: "warmSeq",
       domain: [0, 52],
       ticks: ["0 d", "26 d", "52 d"],
@@ -171,9 +186,24 @@
       detail: (r) =>
         `Normal: ${r.stats.hot90.norm.toFixed(1)} d (+${r.stats.hot90.anom.toFixed(1)} d) • Trend: ${r.stats.hot90.trendDec >= 0 ? "+" : ""}${r.stats.hot90.trendDec.toFixed(2)}/dec`,
     },
+    hot100_val: {
+      label: "Days ≥ 100°F (2026)",
+      sub: "Annual days with high ≥ 100°F",
+      ramp: "warmSeq",
+      domain: [0, 2.6],
+      ticks: ["0 d", "1.3 d", "2.6 d"],
+      textColor: "#922B21",
+      panelSeries: "hot100",
+      impactCat: "temp",
+      getValue: (r) => r.stats.hot100.val26,
+      format: (v) => `${v.toFixed(2)} days`,
+      shortFormat: (v) => `${v.toFixed(1)} d`,
+      detail: (r) =>
+        `Normal: ${r.stats.hot100.norm.toFixed(2)} d (${r.stats.hot100.anom >= 0 ? "+" : ""}${r.stats.hot100.anom.toFixed(2)} d)`,
+    },
     frz32_val: {
       label: "Freezing Nights ≤ 32°F (2026)",
-      sub: "Grid-first annual nights with Tmin ≤ 32°F",
+      sub: "Annual nights with low ≤ 32°F",
       ramp: "coolSeq",
       domain: [45, 95],
       ticks: ["45 n", "70 n", "95 n"],
@@ -201,20 +231,20 @@
       detail: (r) =>
         `Total: ${r.stats.prcp_ytd.val26.toFixed(1)}" (norm ${r.stats.prcp_ytd.norm.toFixed(1)}") • #${r.stats.prcp_ytd.rankLow} driest`,
     },
-    ext_dry_val: {
-      label: "Extended Dry Days (2026)",
-      sub: "Total days inside ≥10-day dry spells (<0.01\")",
+    avg_dry_spell_val: {
+      label: "Avg. Consecutive Dry Days",
+      sub: "Mean dry-spell length (< 0.10\" rain)",
       ramp: "drySeq",
-      domain: [25, 82],
-      ticks: ["25 d", "54 d", "82 d"],
+      domain: [4.5, 6.2],
+      ticks: ["4.5 d", "5.4 d", "6.2 d"],
       textColor: "#6E3B08",
-      panelSeries: "ext_dry_days",
+      panelSeries: "avg_dry_spell",
       impactCat: "precip",
-      getValue: (r) => r.stats.ext_dry_days.val26,
-      format: (v) => `${v.toFixed(1)} days`,
-      shortFormat: (v) => `${v.toFixed(0)} d`,
+      getValue: (r) => r.stats.avg_dry_spell.val26,
+      format: (v) => `${v.toFixed(2)} days`,
+      shortFormat: (v) => `${v.toFixed(1)} d`,
       detail: (r) =>
-        `Normal: ${r.stats.ext_dry_days.norm.toFixed(1)} d (+${r.stats.ext_dry_days.anom.toFixed(1)} d) • Longest spell: ${r.stats.max_dry_spell.val26.toFixed(1)} d`,
+        `Normal: ${r.stats.avg_dry_spell.norm.toFixed(2)} d (${r.stats.avg_dry_spell.anom >= 0 ? "+" : ""}${r.stats.avg_dry_spell.anom.toFixed(2)} d) • Longest: ${r.stats.max_dry_spell.val26.toFixed(1)} d`,
     },
     extreme_2in_val: {
       label: "Extreme Rain Days ≥ 2.0\" (2026)",
@@ -277,19 +307,47 @@
       areaColor: "rgba(243, 156, 18, 0.18)",
       binSteps: 16,
     },
-    hot90: {
-      label: "Hot ≥90°F",
-      fullTitle: "Hot Days (Tmax ≥ 90°F)",
+    hot85: {
+      label: "Days ≥85°F",
+      fullTitle: "Days with High ≥ 85°F",
       unit: "days",
       fmt: (v) => `${v.toFixed(1)} d`,
       axisFmt: (v) => `${Math.round(v)}`,
       rankMode: "high",
-      rankWord: "most hot days",
+      rankWord: "most ≥85°F days",
+      ramp: "warmSeq",
+      pillTone: "is-warm",
+      lineColor: "#F39C12",
+      areaColor: "rgba(243, 156, 18, 0.16)",
+      binSteps: 16,
+    },
+    hot90: {
+      label: "Days ≥90°F",
+      fullTitle: "Days with High ≥ 90°F",
+      unit: "days",
+      fmt: (v) => `${v.toFixed(1)} d`,
+      axisFmt: (v) => `${Math.round(v)}`,
+      rankMode: "high",
+      rankWord: "most ≥90°F days",
       ramp: "warmSeq",
       pillTone: "is-warm",
       lineColor: "#E74C3C",
       areaColor: "rgba(231, 76, 60, 0.16)",
       binSteps: 16,
+    },
+    hot100: {
+      label: "Days ≥100°F",
+      fullTitle: "Days with High ≥ 100°F",
+      unit: "days",
+      fmt: (v) => `${v.toFixed(2)} d`,
+      axisFmt: (v) => `${v.toFixed(1)}`,
+      rankMode: "high",
+      rankWord: "most ≥100°F days",
+      ramp: "warmSeq",
+      pillTone: "is-warm",
+      lineColor: "#922B21",
+      areaColor: "rgba(146, 43, 33, 0.16)",
+      binSteps: 14,
     },
     frz32: {
       label: "Freeze ≤32°F",
@@ -319,14 +377,14 @@
       areaColor: "rgba(1, 133, 113, 0.16)",
       binSteps: 18,
     },
-    ext_dry_days: {
-      label: "Ext. Dry Days",
-      fullTitle: "Extended Dry Days (≥10-Day Spells)",
+    avg_dry_spell: {
+      label: "Avg Dry Spell",
+      fullTitle: "Avg. Consecutive Dry Days (< 0.10\" rain)",
       unit: "days",
-      fmt: (v) => `${v.toFixed(1)} d`,
-      axisFmt: (v) => `${Math.round(v)}`,
+      fmt: (v) => `${v.toFixed(2)} d`,
+      axisFmt: (v) => `${v.toFixed(1)}`,
       rankMode: "high",
-      rankWord: "most ext. dry days",
+      rankWord: "longest avg spell",
       ramp: "drySeq",
       pillTone: "is-dry",
       lineColor: "#A6611A",
@@ -375,7 +433,6 @@
   const closePanelBtn = document.getElementById("closePanelBtn");
   const panelBadgeEl = document.getElementById("panelBadge");
   const panelTitleEl = document.getElementById("panelTitle");
-  const panelSubEl = document.getElementById("panelSub");
   const regionPillsEl = document.getElementById("regionPills");
   const panelKpiGridEl = document.getElementById("panelKpiGrid");
   const beeswarmTitleEl = document.getElementById("beeswarmTitle");
@@ -596,9 +653,9 @@
     stripHeadlineEl.textContent = `#${st.tavg_ytd.rankHigh} Warmest Year Since ${DATA.meta.recordStart} (${st.tavg_ytd.anom >= 0 ? "+" : ""}${st.tavg_ytd.anom.toFixed(2)}°F)`;
     const tiles = [
       { val: `${st.tavg_ytd.val26.toFixed(1)}°F`, lbl: `YTD Mean (#${st.tavg_ytd.rankHigh})` },
-      { val: `${st.hot90.val26.toFixed(1)} d`, lbl: `Hot ≥90°F (${st.hot90.anom >= 0 ? "+" : ""}${st.hot90.anom.toFixed(0)})` },
+      { val: `${st.hot90.val26.toFixed(1)} d`, lbl: `Days ≥90°F (${st.hot90.anom >= 0 ? "+" : ""}${st.hot90.anom.toFixed(0)})` },
       { val: `${st.frz32.val26.toFixed(1)} n`, lbl: `Freezes (${st.frz32.anom >= 0 ? "+" : ""}${st.frz32.anom.toFixed(0)} n)` },
-      { val: `${st.ext_dry_days.val26.toFixed(1)} d`, lbl: `Ext. Dry (norm ${st.ext_dry_days.norm.toFixed(0)})` },
+      { val: `${st.avg_dry_spell.val26.toFixed(1)} d`, lbl: `Avg Dry Spell (norm ${st.avg_dry_spell.norm.toFixed(1)})` },
     ];
     stripMetricsEl.innerHTML = tiles
       .map(
@@ -637,7 +694,18 @@
   }
 
   function buildBeeswarmPills() {
-    const keys = ["tavg_ytd", "tavg_winter", "tavg_summer", "hot90", "frz32", "prcp_ytd", "ext_dry_days", "extreme_2in"];
+    const keys = [
+      "tavg_ytd",
+      "tavg_winter",
+      "tavg_summer",
+      "hot85",
+      "hot90",
+      "hot100",
+      "frz32",
+      "prcp_ytd",
+      "avg_dry_spell",
+      "extreme_2in",
+    ];
     beeswarmPillsEl.innerHTML = keys
       .map((k) => {
         const m = SERIES_META[k];
@@ -649,7 +717,7 @@
     beeswarmPillsEl.querySelectorAll(".metric-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.panelSeries = btn.dataset.series;
-        if (["prcp_ytd", "ext_dry_days", "extreme_2in"].includes(state.panelSeries)) {
+        if (["prcp_ytd", "avg_dry_spell", "extreme_2in"].includes(state.panelSeries)) {
           state.impactCat = "precip";
         } else {
           state.impactCat = "temp";
@@ -706,7 +774,6 @@
     panelBadgeEl.textContent =
       reg.code === "STATE" ? "Commonwealth of Virginia" : `NOAA Climate Division ${reg.code}`;
     panelTitleEl.textContent = reg.name;
-    panelSubEl.textContent = `${reg.cells.toLocaleString()} grid cells (5 km) • ${DATA.meta.recordStart}–${DATA.meta.recordEnd} (n = ${DATA.meta.nYears})`;
 
     const kpis = [
       {
@@ -720,9 +787,9 @@
         sub: `Dec 1–19 • #${s.tavg_winter.rankHigh} warmest`,
       },
       {
-        label: "Hot Days ≥ 90°F",
+        label: "Days ≥ 90°F",
         val: `${s.hot90.val26.toFixed(1)} d`,
-        sub: `${s.hot90.anom >= 0 ? "+" : ""}${s.hot90.anom.toFixed(1)} d vs. ${s.hot90.norm.toFixed(1)} norm`,
+        sub: `≥85°F: ${s.hot85.val26.toFixed(0)} d • ≥100°F: ${s.hot100.val26.toFixed(1)} d`,
       },
       {
         label: "Freezing Nights ≤ 32°F",
@@ -735,9 +802,9 @@
         sub: `${s.prcp_pct.val26.toFixed(0)}% norm (#${s.prcp_ytd.rankLow} driest)`,
       },
       {
-        label: "Extended Dry Days",
-        val: `${s.ext_dry_days.val26.toFixed(1)} d`,
-        sub: `${s.ext_dry_days.anom >= 0 ? "+" : ""}${s.ext_dry_days.anom.toFixed(1)} d vs. ${s.ext_dry_days.norm.toFixed(1)} norm`,
+        label: "Avg. Dry Spell (<0.10\")",
+        val: `${s.avg_dry_spell.val26.toFixed(1)} d`,
+        sub: `${s.avg_dry_spell.anom >= 0 ? "+" : ""}${s.avg_dry_spell.anom.toFixed(1)} d vs. ${s.avg_dry_spell.norm.toFixed(1)} norm`,
       },
     ];
 
@@ -814,8 +881,9 @@
     const plotH = H - mT - mB;
 
     const xScale = (v) => mL + ((v - padMin) / (padMax - padMin)) * plotW;
-    const rDot = Math.min(5.2, Math.max(3.6, (plotH / Math.max(maxStack + 1, 7)) * 0.45));
-    const stepY = rDot * 2.18;
+    const rDot = Math.min(5.2, Math.max(3.2, (plotH / Math.max(maxStack + 1, 7)) * 0.45));
+    const maxStackPx = Math.max(40, plotH - 16);
+    const stepY = Math.min(rDot * 2.18, maxStack > 1 ? maxStackPx / (maxStack - 1) : rDot * 2.18);
     const baseY = H - mB;
 
     const normV = stat.norm;
@@ -935,14 +1003,21 @@
       category === "temp"
         ? [
             {
-              title: "Hot Days (≥90°F)",
+              title: "Days ≥ 85°F",
+              vals: [s.hot85.early, s.hot85.norm, s.hot85.val26],
+              fmt: (v) => v.toFixed(1),
+              c26: "#F39C12",
+              note: `${s.hot85.anom >= 0 ? "+" : ""}${s.hot85.anom.toFixed(1)} d vs. normal`,
+            },
+            {
+              title: "Days ≥ 90°F",
               vals: [s.hot90.early, s.hot90.norm, s.hot90.val26],
               fmt: (v) => v.toFixed(1),
               c26: "#E74C3C",
               note: `${s.hot90.anom >= 0 ? "+" : ""}${s.hot90.anom.toFixed(1)} d vs. normal`,
             },
             {
-              title: "Extreme Heat (≥100°F)",
+              title: "Days ≥ 100°F",
               vals: [s.hot100.early, s.hot100.norm, s.hot100.val26],
               fmt: (v) => v.toFixed(2),
               c26: "#922B21",
@@ -955,24 +1030,17 @@
               c26: "#2980B9",
               note: `Trend: ${s.frz32.trendDec.toFixed(1)} nights/dec`,
             },
-            {
-              title: "Hard Freezes (≤20°F)",
-              vals: [s.hfrz20.early, s.hfrz20.norm, s.hfrz20.val26],
-              fmt: (v) => v.toFixed(1),
-              c26: "#1B4F72",
-              note: `Trend: ${s.hfrz20.trendDec.toFixed(1)} nights/dec`,
-            },
           ]
         : [
             {
-              title: "Extended Dry Days (≥10d)",
-              vals: [s.ext_dry_days.early, s.ext_dry_days.norm, s.ext_dry_days.val26],
+              title: "Avg. Dry Spell (<0.10\")",
+              vals: [s.avg_dry_spell.early, s.avg_dry_spell.norm, s.avg_dry_spell.val26],
               fmt: (v) => v.toFixed(1),
               c26: "#A6611A",
-              note: `${s.ext_dry_days.anom >= 0 ? "+" : ""}${s.ext_dry_days.anom.toFixed(1)} d vs. normal`,
+              note: `${s.avg_dry_spell.anom >= 0 ? "+" : ""}${s.avg_dry_spell.anom.toFixed(2)} d vs. normal`,
             },
             {
-              title: "Longest Dry Spell (d)",
+              title: "Longest Dry Spell (<0.10\")",
               vals: [s.max_dry_spell.early, s.max_dry_spell.norm, s.max_dry_spell.val26],
               fmt: (v) => v.toFixed(1),
               c26: "#6E3B08",
@@ -1158,7 +1226,19 @@
   function downloadSelectedCsv() {
     if (!state.selectedRegion) return;
     const reg = DATA.regions[state.selectedRegion];
-    const cols = ["tavg_ytd", "tavg_summer", "tavg_winter", "hot90", "frz32", "prcp_ytd", "ext_dry_days", "heavy_1in", "extreme_2in"];
+    const cols = [
+      "tavg_ytd",
+      "tavg_summer",
+      "tavg_winter",
+      "hot85",
+      "hot90",
+      "hot100",
+      "frz32",
+      "prcp_ytd",
+      "avg_dry_spell",
+      "heavy_1in",
+      "extreme_2in",
+    ];
     const header = ["year", "region_code", "region_name", ...cols].join(",");
     const rows = DATA.years.map((yr, i) =>
       [yr, reg.code, `"${reg.name}"`, ...cols.map((c) => reg.series[c][i])].join(",")
