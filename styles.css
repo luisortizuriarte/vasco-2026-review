@@ -476,19 +476,13 @@ body {
 .strip-tile {
   background: var(--bg-subtle);
   border-radius: 6px;
-  border-top: 3px solid transparent;
-  padding: 6px 8px 7px;
+  padding: 7px 8px;
 }
-
-.strip-tile.anom-warmer { border-top-color: #d93829; }
-.strip-tile.anom-cooler { border-top-color: #2980b9; }
-.strip-tile.anom-drier  { border-top-color: #a6611a; }
-.strip-tile.anom-wetter { border-top-color: #018571; }
-.strip-tile.anom-neutral { border-top-color: #94a3b8; }
 
 .strip-tile-val {
   font-size: 0.98rem;
   font-weight: 800;
+  color: var(--text-dark);
   line-height: 1.15;
 }
 
@@ -725,36 +719,7 @@ body {
   color: var(--text-muted);
 }
 
-/* 6 Topline KPI Cards — Data-Driven Anomaly Accents on Neutral Cards */
-.kpi-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: -2px;
-  font-size: 0.71rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.kpi-key {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.kpi-swatch {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  display: inline-block;
-}
-
-.kpi-swatch.is-warmer { background: #d93829; }
-.kpi-swatch.is-cooler { background: #2980b9; }
-.kpi-swatch.is-drier  { background: #a6611a; }
-.kpi-swatch.is-wetter { background: #018571; }
-
+/* 6 Topline KPI Cards — All-Neutral Minimalist Style */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -764,18 +729,11 @@ body {
 .kpi-card {
   background: var(--bg-subtle);
   border-radius: 6px;
-  border-top: 3px solid #94a3b8;
-  padding: 8px 10px 9px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-
-.kpi-card.anom-warmer  { border-top-color: #d93829; }
-.kpi-card.anom-cooler  { border-top-color: #2980b9; }
-.kpi-card.anom-drier   { border-top-color: #a6611a; }
-.kpi-card.anom-wetter  { border-top-color: #018571; }
-.kpi-card.anom-neutral { border-top-color: #94a3b8; }
 
 .kpi-label {
   font-size: 0.68rem;
@@ -787,13 +745,14 @@ body {
 .kpi-val {
   font-size: 1.15rem;
   font-weight: 800;
+  color: var(--text-dark);
   line-height: 1.15;
 }
 
 .kpi-sub {
   font-size: 0.69rem;
   font-weight: 600;
-  color: var(--text-dark);
+  color: var(--text-muted);
   line-height: 1.25;
 }
 
