@@ -23,8 +23,8 @@ Drop a responsive `<iframe>` into any HTML/Markdown/WordPress/Quarto page (appen
 ></iframe>
 ```
 
-## Replacing the VaSCO Logo Placeholder
-Replace `assets/vasco-logo-placeholder.svg` with your official logo image (SVG or PNG), keeping the same filename or updating the two `<img src="assets/...">` paths in `index.html` (top banner + About Us modal).
+## Updating the VaSCO Logo
+Replace `assets/vasco-logo.png` (banner & modal logo) and `assets/vasco-favicon.png` (browser tab icon) with your final brand assets, keeping the same filenames.
 
 ## Refreshing Data When New 2026 Days Arrive
 From `va_nclimgrid/`, run:
