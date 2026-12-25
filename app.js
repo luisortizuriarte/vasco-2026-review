@@ -589,21 +589,43 @@
   }
 
   // =========================================================================
+  // DATA-DRIVEN ANOMALY COLOR CLASSIFIER (Consistent Across Any Year)
+  // =========================================================================
+  function thermalAnomalyTone(anom, invert = false, eps = 0.05) {
+    const signed = invert ? -anom : anom;
+    if (signed > eps) return { cls: "anom-warmer", color: "#C0392B", label: "Warmer than normal" };
+    if (signed < -eps) return { cls: "anom-cooler", color: "#1B6CA8", label: "Cooler than normal" };
+    return { cls: "anom-neutral", color: "#475569", label: "Near normal" };
+  }
+
+  function moistureAnomalyTone(anom, invert = false, eps = 0.1) {
+    // Default (invert=false): positive = wetter (e.g., precip inches); invert=true: positive = drier (e.g., dry days)
+    const wetSigned = invert ? -anom : anom;
+    if (wetSigned < -eps) return { cls: "anom-drier", color: "#9A5714", label: "Drier than normal" };
+    if (wetSigned > eps) return { cls: "anom-wetter", color: "#017967", label: "Wetter than normal" };
+    return { cls: "anom-neutral", color: "#475569", label: "Near normal" };
+  }
+
+  // =========================================================================
   // FLOATING STATEWIDE SNAPSHOT STRIP
   // =========================================================================
   function renderStatewideStrip() {
     const st = DATA.regions.STATE.stats;
-    stripHeadlineEl.textContent = `#${st.tavg_ytd.rankHigh} Warmest Year Since ${DATA.meta.recordStart} (+${st.tavg_ytd.anom.toFixed(2)}°F)`;
+    stripHeadlineEl.textContent = `#${st.tavg_ytd.rankHigh} Warmest Year Since ${DATA.meta.recordStart} (${st.tavg_ytd.anom >= 0 ? "+" : ""}${st.tavg_ytd.anom.toFixed(2)}°F)`;
+    const tTemp = thermalAnomalyTone(st.tavg_ytd.anom);
+    const tHot = thermalAnomalyTone(st.hot90.anom);
+    const tFrz = thermalAnomalyTone(st.frz32.anom, true); // fewer freezes = warmer
+    const tDry = moistureAnomalyTone(st.ext_dry_days.anom, true); // more dry days = drier
     const tiles = [
-      { val: `${st.tavg_ytd.val26.toFixed(1)}°F`, lbl: `YTD Mean (#${st.tavg_ytd.rankHigh})`, color: "#E74C3C" },
-      { val: `${st.hot90.val26.toFixed(1)} d`, lbl: `Hot ≥90°F (+${st.hot90.anom.toFixed(0)})`, color: "#922B21" },
-      { val: `${st.frz32.val26.toFixed(1)} n`, lbl: `Freezes (${st.frz32.trendDec.toFixed(1)}/d)`, color: "#2980B9" },
-      { val: `${st.ext_dry_days.val26.toFixed(1)} d`, lbl: `Ext. Dry (norm ${st.ext_dry_days.norm.toFixed(0)})`, color: "#A6611A" },
+      { val: `${st.tavg_ytd.val26.toFixed(1)}°F`, lbl: `YTD Mean (#${st.tavg_ytd.rankHigh})`, tone: tTemp },
+      { val: `${st.hot90.val26.toFixed(1)} d`, lbl: `Hot ≥90°F (${st.hot90.anom >= 0 ? "+" : ""}${st.hot90.anom.toFixed(0)})`, tone: tHot },
+      { val: `${st.frz32.val26.toFixed(1)} n`, lbl: `Freezes (${st.frz32.anom >= 0 ? "+" : ""}${st.frz32.anom.toFixed(0)} n)`, tone: tFrz },
+      { val: `${st.ext_dry_days.val26.toFixed(1)} d`, lbl: `Ext. Dry (norm ${st.ext_dry_days.norm.toFixed(0)})`, tone: tDry },
     ];
     stripMetricsEl.innerHTML = tiles
       .map(
-        (t) => `<div class="strip-tile">
-          <div class="strip-tile-val" style="color:${t.color}">${t.val}</div>
+        (t) => `<div class="strip-tile ${t.tone.cls}" title="${t.tone.label}">
+          <div class="strip-tile-val" style="color:${t.tone.color}">${t.val}</div>
           <div class="strip-tile-lbl">${t.lbl}</div>
         </div>`
       )
@@ -708,56 +730,57 @@
     panelTitleEl.textContent = reg.name;
     panelSubEl.textContent = `${reg.cells.toLocaleString()} grid cells (5 km) • ${DATA.meta.recordStart}–${DATA.meta.recordEnd} (n = ${DATA.meta.nYears})`;
 
+    const tYtd = thermalAnomalyTone(s.tavg_ytd.anom);
+    const tWin = thermalAnomalyTone(s.tavg_winter.anom);
+    const tHot = thermalAnomalyTone(s.hot90.anom);
+    const tFrz = thermalAnomalyTone(s.frz32.anom, true); // fewer freezing nights = warmer than normal
+    const tPrc = moistureAnomalyTone(s.prcp_ytd.anom, false); // less precip = drier than normal
+    const tDry = moistureAnomalyTone(s.ext_dry_days.anom, true); // more extended dry days = drier than normal
+
     const kpis = [
       {
-        cls: "accent-warm",
+        tone: tYtd,
         label: "2026 Annual Temp",
         val: `${s.tavg_ytd.val26.toFixed(1)}°F`,
-        color: "#E74C3C",
-        sub: `+${s.tavg_ytd.anom.toFixed(2)}°F (#${s.tavg_ytd.rankHigh} warmest)`,
+        sub: `${s.tavg_ytd.anom >= 0 ? "+" : ""}${s.tavg_ytd.anom.toFixed(2)}°F (#${s.tavg_ytd.rankHigh} warmest)`,
       },
       {
-        cls: "accent-amber",
+        tone: tWin,
         label: "Early Winter",
-        val: `+${s.tavg_winter.anom.toFixed(1)}°F`,
-        color: "#B9770E",
+        val: `${s.tavg_winter.anom >= 0 ? "+" : ""}${s.tavg_winter.anom.toFixed(1)}°F`,
         sub: `Dec 1–19 • #${s.tavg_winter.rankHigh} warmest`,
       },
       {
-        cls: "accent-warm",
+        tone: tHot,
         label: "Hot Days ≥ 90°F",
         val: `${s.hot90.val26.toFixed(1)} d`,
-        color: "#922B21",
-        sub: `+${s.hot90.anom.toFixed(1)} d vs. ${s.hot90.norm.toFixed(1)} norm`,
+        sub: `${s.hot90.anom >= 0 ? "+" : ""}${s.hot90.anom.toFixed(1)} d vs. ${s.hot90.norm.toFixed(1)} norm`,
       },
       {
-        cls: "accent-cool",
+        tone: tFrz,
         label: "Freezing Nights ≤ 32°F",
         val: `${s.frz32.val26.toFixed(1)} n`,
-        color: "#1B4F72",
-        sub: `${s.frz32.anom.toFixed(1)} n (${s.frz32.trendDec.toFixed(1)}/dec)`,
+        sub: `${s.frz32.anom >= 0 ? "+" : ""}${s.frz32.anom.toFixed(1)} n vs. ${s.frz32.norm.toFixed(1)} norm`,
       },
       {
-        cls: "accent-dry",
+        tone: tPrc,
         label: "Annual Precip YTD",
         val: `${s.prcp_ytd.val26.toFixed(1)}"`,
-        color: "#6E3B08",
         sub: `${s.prcp_pct.val26.toFixed(0)}% norm (#${s.prcp_ytd.rankLow} driest)`,
       },
       {
-        cls: "accent-dry",
+        tone: tDry,
         label: "Extended Dry Days",
         val: `${s.ext_dry_days.val26.toFixed(1)} d`,
-        color: "#A6611A",
-        sub: `+${s.ext_dry_days.anom.toFixed(1)} d vs. ${s.ext_dry_days.norm.toFixed(1)} norm`,
+        sub: `${s.ext_dry_days.anom >= 0 ? "+" : ""}${s.ext_dry_days.anom.toFixed(1)} d vs. ${s.ext_dry_days.norm.toFixed(1)} norm`,
       },
     ];
 
     panelKpiGridEl.innerHTML = kpis
       .map(
-        (k) => `<div class="kpi-card ${k.cls}">
+        (k) => `<div class="kpi-card ${k.tone.cls}" title="${k.tone.label}">
           <span class="kpi-label">${k.label}</span>
-          <span class="kpi-val" style="color:${k.color}">${k.val}</span>
+          <span class="kpi-val" style="color:${k.tone.color}">${k.val}</span>
           <span class="kpi-sub">${k.sub}</span>
         </div>`
       )
