@@ -1,19 +1,15 @@
-# Virginia 2026 Climate Review — Interactive Dashboard (VaSCO)
+# Virginia 2026 Climate Review (VaSCO)
 
-A zero-build, static interactive dashboard exploring **2026 Virginia climate indicators** statewide and across all **6 official NOAA Climate Divisions** (`1951–2026`, 5 km NOAA NCEI `nClimGrid-Daily v1-0-0`).
+Interactive static dashboard of **2026 Virginia climate indicators** statewide and across all **6 NOAA Climate Divisions** (`1951–2026`, NOAA NCEI `nClimGrid-Daily v1-0-0`, 5 km).
 
-## Architecture & Minimal Dependencies
-- **No build step** (`npm`, Webpack, React, Vite, or Plotly are **not** needed).
-- **1 external library:** [Leaflet 1.9.4](https://leafletjs.com/) (loaded from unpkg CDN) for the key-free Esri World Light Gray Canvas basemap and GeoJSON choropleth.
-- **Custom pure-SVG charts:** The interactive 76-year Beeswarm plot, 4-card Historical Impact comparison, and 76-year Trend scrub chart are written in dependency-free vanilla JavaScript.
-- **Total data payload:** `103.5 KB` (`data/va_climate_data.js`), containing simplified NOAA Climate Division boundaries and 76 years of metrics for Statewide + all 6 divisions.
+**Live Dashboard:** https://luisortizuriarte.github.io/vasco-2026-review/
 
-## Live Dashboard
-- **GitHub Pages:** https://luisortizuriarte.github.io/vasco-2026-review/
+## Dependencies
+- [Leaflet 1.9.4](https://leafletjs.com/) (CDN) — interactive map and GeoJSON choropleth
+- [Esri World Light Gray Canvas](https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49) — light basemap tiles
+- [Figtree](https://fonts.google.com/specimen/Figtree) (Google Fonts CDN) — typography
 
-## Embedding in a Personal Website
-Drop a responsive `<iframe>` into any HTML/Markdown/WordPress/Quarto page (append `?embed=1` for a slightly slimmer banner, and optionally `?region=STATE` or `?region=4404` to open a region by default):
-
+## Embedding
 ```html
 <iframe
   src="https://luisortizuriarte.github.io/vasco-2026-review/?embed=1"
@@ -23,16 +19,6 @@ Drop a responsive `<iframe>` into any HTML/Markdown/WordPress/Quarto page (appen
 ></iframe>
 ```
 
-## Updating the VaSCO Logo
-Replace `assets/vasco-logo.png` (banner & modal logo) and `assets/vasco-favicon.png` (browser tab icon) with your final brand assets, keeping the same filenames.
-
-## Refreshing Data When New 2026 Days Arrive
-From `va_nclimgrid/`, run:
-```powershell
-python -m va_nclimgrid.cli fetch --start 2026-12 --end 2026-12
-python build_va_summaries.py
-python build_va_regional_summaries.py
-python build_va_precip_impacts.py
-python build_dashboard_data.py
-```
-This regenerates `dashboard/data/va_climate_data.js` and `dashboard/data/va_climate_data.json` cleanly with zero changes to the frontend code.
+## Notes
+- **Logo (TODO):** The dashboard currently uses a temporary VaSCO logo. Once the final VaSCO logo is finalized, replace `assets/vasco-logo.png` (banner and About Us modal) and `assets/vasco-favicon.png` (browser tab icon) using the same filenames.
+- **Data Refresh:** Regenerate `data/va_climate_data.js` and `data/va_climate_data.json` via `build_dashboard_data.py` after updating the `nClimGrid-Daily` summaries, then commit and push to `main`.
