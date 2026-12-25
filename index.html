@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   >
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="app-shell">
@@ -130,18 +130,32 @@
             <div class="kpi-grid" id="panelKpiGrid"></div>
           </section>
 
-          <!-- Interactive Beeswarm (1951–2026) -->
+          <!-- Unified Historical Context: Metric Pills + Beeswarm + 76-Year Trend -->
           <section class="panel-section">
             <div class="section-head">
               <div>
-                <h3 class="section-title" id="beeswarmTitle">Where 2026 Ranks (1951–2026)</h3>
-                <p class="section-caption" id="beeswarmCaption">Each dot is one year — hover or click any dot to inspect</p>
+                <h3 class="section-title">Historical Context (1951–2026)</h3>
+                <p class="section-caption">Select a metric to update both the ranking beeswarm and 76-year trend</p>
               </div>
             </div>
-            <div class="metric-pills" id="beeswarmPills" role="tablist" aria-label="Select metric for beeswarm plot"></div>
+            <div class="metric-pills" id="beeswarmPills" role="tablist" aria-label="Select metric for beeswarm and trend charts"></div>
+
             <div class="chart-card">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title" id="beeswarmTitle">Where 2026 Ranks — Annual Temp</h4>
+                <span class="chart-card-hint">Hover any dot</span>
+              </div>
               <div class="chart-readout" id="beeswarmReadout"></div>
               <div class="svg-host" id="beeswarmHost"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title" id="trendTitle">76-Year Trend — Annual Temp</h4>
+                <span class="chart-card-hint">Hover to scrub years</span>
+              </div>
+              <div class="chart-readout" id="trendReadout"></div>
+              <div class="svg-host" id="trendHost"></div>
             </div>
           </section>
 
@@ -158,20 +172,6 @@
               </div>
             </div>
             <div class="impact-grid" id="impactGrid"></div>
-          </section>
-
-          <!-- Interactive 76-Year Trend Chart -->
-          <section class="panel-section">
-            <div class="section-head">
-              <div>
-                <h3 class="section-title" id="trendTitle">76-Year Historical Trajectory (1951–2026)</h3>
-                <p class="section-caption" id="trendCaption">Annual values with OLS linear trend line — hover to scrub years</p>
-              </div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-readout" id="trendReadout"></div>
-              <div class="svg-host" id="trendHost"></div>
-            </div>
           </section>
 
           <!-- Panel Footer & CSV Export -->
@@ -254,7 +254,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data/va_climate_data.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data/va_climate_data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

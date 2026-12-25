@@ -798,6 +798,27 @@ body {
   padding: 10px 10px 8px;
 }
 
+.chart-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.chart-card-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.chart-card-hint {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
 .chart-readout {
   min-height: 24px;
   display: flex;
