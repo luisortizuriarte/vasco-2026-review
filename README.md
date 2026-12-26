@@ -14,7 +14,7 @@ Interactive static dashboard of **2026 Virginia climate indicators** statewide a
 <iframe
   src="https://luisortizuriarte.github.io/vasco-2026-review/?embed=1"
   title="Virginia 2026 Climate Review — VaSCO"
-  style="width: 100%; height: 760px; border: 1px solid #e2e8f0; border-radius: 10px;"
+  style="width: 100%; height: 760px; border: 1px solid #e2e8f0; border-radius: 0;"
   loading="lazy"
 ></iframe>
 ```
