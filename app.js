@@ -604,7 +604,7 @@
   function fitVirginiaToViewport(panelIsOpen, animate = false) {
     const vw = window.innerWidth;
     if (panelIsOpen && vw > 760) {
-      const panelW = Math.min(472, Math.round(vw * 0.45));
+      const panelW = Math.round(sidePanel.getBoundingClientRect().width) || Math.min(560, Math.round(vw * 0.4));
       map.fitBounds(vaBounds, {
         paddingTopLeft: [18, 22],
         paddingBottomRight: [panelW + 18, 175],
@@ -871,10 +871,10 @@
       };
     });
 
-    const W = 412;
-    const H = 186;
-    const mL = 18;
-    const mR = 18;
+    const W = 500;
+    const H = 192;
+    const mL = 20;
+    const mR = 20;
     const mT = 34;
     const mB = 28;
     const plotW = W - mL - mR;
@@ -1117,10 +1117,10 @@
     const yStart = intercept + slope * years[0];
     const yEnd = intercept + slope * years[n - 1];
 
-    const W = 412;
-    const H = 152;
-    const mL = 36;
-    const mR = 14;
+    const W = 500;
+    const H = 158;
+    const mL = 38;
+    const mR = 16;
     const mT = 14;
     const mB = 24;
     const plotW = W - mL - mR;

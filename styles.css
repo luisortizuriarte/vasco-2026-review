@@ -34,7 +34,7 @@
   --wet-tint: #e8f6f3;
 
   --banner-h: 66px;
-  --panel-w: 472px;
+  --panel-w: clamp(460px, 40vw, 560px);
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
@@ -519,7 +519,7 @@ body {
   box-shadow: var(--shadow-md);
   border: 1px solid rgba(226, 232, 240, 0.9);
   padding: 11px 14px;
-  width: 248px;
+  width: 234px;
   transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -589,7 +589,7 @@ body {
 }
 
 .panel-header {
-  padding: 15px 18px 12px;
+  padding: 16px 22px 12px;
   border-bottom: 1px solid var(--border-light);
   background: #ffffff;
   flex-shrink: 0;
@@ -685,7 +685,7 @@ body {
 .panel-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 18px 20px;
+  padding: 16px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 18px;
