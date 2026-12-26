@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="assets/vasco-favicon.png">
   <meta name="description" content="Interactive 2026 Virginia statewide and NOAA Climate Division climate review powered by 5 km NOAA NCEI nClimGrid-Daily (1951–2026).">
 
-  <!-- Minimal Dependencies: Figtree Font + Leaflet 1.9.4 (Only 1 JS library!) -->
+  <!-- Minimal Dependencies: Figtree Font + Leaflet 1.9.4 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   >
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <div class="app-shell">
@@ -25,13 +25,13 @@
     <header class="top-banner" role="banner">
       <div class="banner-left">
         <a
-          href="#about"
+          href="#overview"
           id="logoTrigger"
           class="logo-slot"
-          title="Virginia State Climate Office (VaSCO) — About Us"
-          aria-label="Virginia State Climate Office Logo"
+          title="Reset to Virginia overview"
+          aria-label="Virginia State Climate Office — Reset to Virginia overview"
         >
-          <img src="assets/vasco-logo.png" alt="Virginia State Climate Office Logo" height="40">
+          <img src="assets/vasco-logo.png" alt="Virginia State Climate Office" height="40">
         </a>
         <span class="banner-divider" aria-hidden="true"></span>
         <div class="title-block">
@@ -43,36 +43,37 @@
         <div class="control-group">
           <label for="indicatorSelect" class="control-label">Map Indicator</label>
           <div class="select-wrap">
-            <select id="indicatorSelect" class="indicator-select" aria-label="Select climate indicator to display on map">
+            <select id="indicatorSelect" class="indicator-select">
               <optgroup label="Temperature &amp; Long-Term Trends">
-                <option value="tavg_ytd_anom" selected>Annual Temp Anomaly (°F vs. Normal)</option>
+                <option value="tavg_ytd_anom" selected>Annual Temp Anomaly (°F vs. normal)</option>
                 <option value="tavg_winter_anom">Early Winter Anomaly (Dec 1–19, °F)</option>
                 <option value="tavg_summer_anom">Summer Anomaly (Jun–Aug, °F)</option>
                 <option value="tavg_ytd_trend">76-Year Warming Rate (°F/decade)</option>
               </optgroup>
               <optgroup label="Hot &amp; Cold Days">
-                <option value="hot85_val">Days ≥ 85°F (2026 Total Days)</option>
-                <option value="hot90_val">Days ≥ 90°F (2026 Total Days)</option>
-                <option value="hot100_val">Days ≥ 100°F (2026 Total Days)</option>
-                <option value="frz32_val">Freezing Nights ≤ 32°F (2026 Total Nights)</option>
+                <option value="hot85_val">Days ≥ 85°F (2026 total)</option>
+                <option value="hot90_val">Days ≥ 90°F (2026 total)</option>
+                <option value="hot100_val">Days ≥ 100°F (2026 total)</option>
+                <option value="frz32_val">Freezing Nights ≤ 32°F (2026 total)</option>
               </optgroup>
               <optgroup label="Precipitation &amp; Dry Spells">
-                <option value="prcp_pct_val">Annual Precipitation (% of Normal)</option>
-                <option value="avg_dry_spell_val">Avg. Consecutive Dry Days (&lt; 0.10" rain)</option>
-                <option value="extreme_2in_val">Extreme Rain Days ≥ 2.0" (2026 Total)</option>
+                <option value="prcp_pct_val">Annual Precipitation (% of normal)</option>
+                <option value="avg_dry_spell_val">Avg. Dry Spell (&lt; 0.10 in./day)</option>
+                <option value="extreme_2in_val">Extreme Rain Days ≥ 2.0 in. (2026 total)</option>
               </optgroup>
             </select>
           </div>
         </div>
 
-        <button type="button" id="statewideBtn" class="btn btn-primary" aria-label="Open Virginia Statewide Indicators">
-          <span class="btn-dot" aria-hidden="true"></span>
-          Statewide Summary
-        </button>
+        <div class="banner-actions">
+          <button type="button" id="statewideBtn" class="btn btn-primary" aria-expanded="false" aria-controls="sidePanel">
+            Statewide Summary
+          </button>
 
-        <button type="button" id="aboutBtn" class="btn btn-ghost" aria-haspopup="dialog" aria-controls="aboutModal">
-          About Us
-        </button>
+          <button type="button" id="aboutBtn" class="btn btn-ghost" aria-haspopup="dialog" aria-controls="aboutModal">
+            About Us
+          </button>
+        </div>
       </div>
     </header>
 
@@ -80,43 +81,51 @@
     <main class="map-stage" role="main">
       <div id="map" class="map-canvas" aria-label="Interactive map of Virginia NOAA Climate Divisions"></div>
 
-      <!-- Compact Floating Statewide Snapshot Card (Bottom-Left) -->
+      <!-- Compact Floating Statewide Snapshot Card (Bottom-Left; auto-hides when side panel opens) -->
       <section class="statewide-strip" id="statewideStrip" aria-label="Virginia Statewide 2026 Snapshot">
         <div class="strip-head">
-          <div>
-            <span class="strip-eyebrow">Virginia Statewide • 2026 YTD</span>
+          <div class="strip-title-wrap">
+            <span class="strip-eyebrow">Virginia Statewide · 2026 YTD (Jan 1–Dec 19)</span>
             <h2 class="strip-headline" id="stripHeadline">#1 Warmest Year Since 1951</h2>
           </div>
           <button type="button" id="stripOpenBtn" class="strip-action">Explore Statewide →</button>
         </div>
         <div class="strip-metrics" id="stripMetrics"></div>
-        <p class="strip-hint">Hover any climate division to highlight • Click to open regional charts</p>
+        <p class="strip-hint" id="stripHint">Hover any climate division to highlight · Click to open regional charts</p>
       </section>
 
-      <!-- Floating Dynamic Map Legend (Bottom-Right; shifts left when side panel is open) -->
+      <!-- Floating Dynamic Map Legend (Visible on desktop, tablet, and compact mobile bar) -->
       <aside class="map-legend" id="mapLegend" aria-label="Map color scale legend">
-        <div class="legend-title" id="legendTitle">Annual Temp Anomaly (°F)</div>
-        <div class="legend-sub" id="legendSub">Departure from 1991–2020 normal</div>
+        <div class="legend-head">
+          <div class="legend-title" id="legendTitle">Annual Temp Anomaly (°F)</div>
+          <div class="legend-sub" id="legendSub">Departure from 1991–2020 normal</div>
+        </div>
         <div class="legend-bar" id="legendBar"></div>
         <div class="legend-ticks" id="legendTicks"></div>
       </aside>
 
       <!-- Sliding Division / Statewide Detail Side Panel -->
-      <aside class="side-panel" id="sidePanel" aria-label="Climate Division Detail Panel" aria-hidden="true">
+      <aside
+        class="side-panel"
+        id="sidePanel"
+        role="region"
+        aria-labelledby="panelTitle"
+        aria-hidden="true"
+      >
         <div class="panel-header">
           <div class="panel-title-row">
             <div>
               <span class="panel-badge" id="panelBadge">NOAA Climate Division</span>
               <h2 class="panel-title" id="panelTitle">Virginia (Statewide)</h2>
             </div>
-            <button type="button" id="closePanelBtn" class="icon-close-btn" aria-label="Close side panel" title="Close panel (Esc)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <button type="button" id="closePanelBtn" class="icon-close-btn" aria-label="Close detail panel" title="Close panel (Esc)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
             </button>
           </div>
-          <!-- Quick Region Switcher Pills -->
+          <!-- Single-Row Quick Region Switcher Pills -->
           <div class="region-pills" id="regionPills" role="tablist" aria-label="Switch between Statewide and Virginia Climate Divisions"></div>
         </div>
 
@@ -125,25 +134,25 @@
           <section class="panel-section">
             <div class="section-head">
               <h3 class="section-title">2026 Topline Indicators</h3>
-              <span class="section-meta">vs. 1991–2020 normal</span>
+              <span class="section-meta" id="kpiHint">vs. 1991–2020 normal · Click card to plot</span>
             </div>
             <div class="kpi-grid" id="panelKpiGrid"></div>
           </section>
 
-          <!-- Unified Historical Context: Metric Pills + Beeswarm + 76-Year Trend -->
+          <!-- Unified Historical Context: Metric Pills + Historical Distribution + 76-Year Trend -->
           <section class="panel-section">
             <div class="section-head">
               <div>
                 <h3 class="section-title">Historical Context (1951–2026)</h3>
-                <p class="section-caption">Select a metric to update both the ranking beeswarm and 76-year trend</p>
+                <p class="section-caption">Select a metric to update both the historical distribution and 76-year trend</p>
               </div>
             </div>
-            <div class="metric-pills" id="beeswarmPills" role="tablist" aria-label="Select metric for beeswarm and trend charts"></div>
+            <div class="metric-pills" id="beeswarmPills" role="tablist" aria-label="Select metric for historical distribution and trend charts"></div>
 
             <div class="chart-card">
               <div class="chart-card-head">
                 <h4 class="chart-card-title" id="beeswarmTitle">Where 2026 Ranks — Annual Temp</h4>
-                <span class="chart-card-hint">Hover any dot</span>
+                <span class="chart-card-hint" id="beeswarmHint">1 dot = 1 year (1951–2026) · Hover any dot</span>
               </div>
               <div class="chart-readout" id="beeswarmReadout"></div>
               <div class="svg-host" id="beeswarmHost"></div>
@@ -152,7 +161,7 @@
             <div class="chart-card">
               <div class="chart-card-head">
                 <h4 class="chart-card-title" id="trendTitle">76-Year Trend — Annual Temp</h4>
-                <span class="chart-card-hint">Hover to scrub years</span>
+                <span class="chart-card-hint" id="trendHint">Hover to scrub years</span>
               </div>
               <div class="chart-readout" id="trendReadout"></div>
               <div class="svg-host" id="trendHost"></div>
@@ -161,11 +170,14 @@
 
           <!-- 4-Card Historical Impact Comparison -->
           <section class="panel-section">
-            <div class="section-head">
-              <h3 class="section-title">Impact Indicators: 1951–80 vs. Normal vs. 2026</h3>
+            <div class="section-head section-head-impact">
+              <div>
+                <h3 class="section-title">Impact Indicators by Era</h3>
+                <p class="section-caption">1951–80 · 1991–2020 normal · 2026</p>
+              </div>
               <div class="segmented" id="impactToggle" role="tablist" aria-label="Impact indicator category">
-                <button type="button" class="seg-btn active" data-cat="temp">Heat &amp; Cold</button>
-                <button type="button" class="seg-btn" data-cat="precip">Precip &amp; Dry</button>
+                <button type="button" class="seg-btn active" data-cat="temp" role="tab" aria-selected="true">Heat &amp; Cold</button>
+                <button type="button" class="seg-btn" data-cat="precip" role="tab" aria-selected="false">Precip &amp; Dry</button>
               </div>
             </div>
             <div class="impact-grid" id="impactGrid"></div>
@@ -174,7 +186,7 @@
           <!-- Panel Footer & CSV Export -->
           <div class="panel-footer">
             <button type="button" id="downloadCsvBtn" class="btn btn-outline-sm">
-              ↓ Download selected data
+              ↓ Download Statewide CSV (1951–2026)
             </button>
             <a
               class="vcc-link"
@@ -193,14 +205,14 @@
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-brand">
-          <img src="assets/vasco-logo.png" alt="Virginia State Climate Office Logo" height="40">
+          <img src="assets/vasco-logo.png" alt="Virginia State Climate Office" height="40">
           <div>
             <span class="panel-badge">About Us</span>
             <h2 id="aboutModalTitle" class="modal-title">Virginia State Climate Office (VaSCO)</h2>
           </div>
         </div>
         <button type="button" id="closeAboutBtn" class="icon-close-btn" aria-label="Close About Us dialog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -234,13 +246,16 @@
         </div>
 
         <div class="about-methods">
-          <h3>About This 2026 Review Dashboard</h3>
+          <h3>Data &amp; Methodology</h3>
           <ul>
-            <li><strong>Dataset:</strong> NOAA NCEI <code>nClimGrid-Daily v1-0-0</code> (~5 km gridded daily Tmax, Tmin, Tavg, and Precipitation, 1951–2026; latest available date through Dec 19, 2026).</li>
-            <li><strong>Spatial Aggregation:</strong> Cosine-latitude area-weighted across Virginia (6,179 land grid cells) and the six official NOAA CONUS Climate Divisions (<code>4401</code>–<code>4406</code>).</li>
-            <li><strong>Grid-First Extremes:</strong> Daily heat (≥85°F, ≥90°F, ≥100°F), freeze (≤32°F), average consecutive no-rain days (allowing light rain &lt;0.10"), and heavy/extreme rain (≥1.0", ≥2.0") are evaluated at each 5 km cell before regional averaging.</li>
-            <li><strong>Reference Normal:</strong> Official NOAA 30-year climatological normal (<code>1991–2020</code>), compared alongside the early baseline (<code>1951–1980</code>).</li>
+            <li><strong>Dataset:</strong> NOAA NCEI <code>nClimGrid-Daily v1-0-0</code> (~5 km gridded daily Tmax, Tmin, Tavg, and Precipitation, 1951–2026).</li>
+            <li><strong>Matched Year-to-Date Window:</strong> All annual metrics—including Temperature, Hot Days, Freezing Nights, Precipitation, and Dry Spells—are evaluated over identical <strong>Jan 1–Dec 19</strong> windows for every year from 1951 through 2026 so 2026 is compared apples-to-apples against prior years.</li>
+            <li><strong>Spatial Aggregation &amp; Fractional Day Counts:</strong> Daily thresholds (Days ≥ 85°F, ≥ 90°F, ≥ 100°F; Freezing Nights ≤ 32°F; Avg. Dry Spell &lt; 0.10 in./day; Heavy ≥ 1.0 in. and Extreme ≥ 2.0 in. rain) are counted at each 5 km land grid cell first, then cosine-latitude area-averaged across Virginia (6,179 cells) and its six NOAA CONUS Climate Divisions (4401–4406). Because spatial averaging averages local counts across all cells in a region, rare extremes appear as fractional days (for example, 1.14 days ≥ 100°F means the average 5 km location experienced just over one triple-digit day).</li>
+            <li><strong>Normals &amp; Trends:</strong> Departures are measured against the official NOAA 1991–2020 normal, alongside the 1951–1980 early baseline. Linear trends use ordinary least squares (OLS) over 1951–2026; slopes with p ≥ 0.05 are styled as dotted lines and labeled not significant (n.s.).</li>
           </ul>
+          <p class="modal-citation">
+            <strong>Data through:</strong> Dec 19, 2026 · <strong>Citation:</strong> Virginia State Climate Office (VaSCO), derived from NOAA NCEI <code>nClimGrid-Daily v1-0-0</code>.
+          </p>
         </div>
       </div>
 
@@ -256,13 +271,13 @@
     </div>
   </div>
 
-  <!-- Scripts: Leaflet (only external JS) + Compact Local Data Bundle + Vanilla App -->
+  <!-- Scripts: Leaflet 1.9.4 + Compact Local Data Bundle + Vanilla App -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data/va_climate_data.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="data/va_climate_data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
